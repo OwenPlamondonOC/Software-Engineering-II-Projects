@@ -105,7 +105,8 @@ Employee data is shared between users
   "employeeName": "Example",
   "employeeAddress": "ExAddress",
   "employeePhone": "111-111-1111:",
-  "employeeEmail": "example@example.ex"
+  "employeeEmail": "example@example.ex",
+  "employeeSSN": "123456789"
 }
 ```
 
@@ -141,6 +142,20 @@ Employee data is shared between users
 *   [ ] `features/reference/data-model.md` updated (if schema changed)
 *   [ ] `features/reference/api.md` updated (if API changed)
 *   [ ] `features/reference/behavior.md` updated (if product rules changed)
+
+---
+
+## Data Model Requirements
+
+### `employees` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `name` | STRING | Required |
+| `address` | STRING | Required |
+| `phone` | STRING | Required, unique |
+| `email` | STRING | Required |
+| `ssn` | STRING | Required |
 
 ---
 
