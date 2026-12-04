@@ -147,7 +147,9 @@ Item data is shared between users
   "SKU": "sku",
   "UPC": "11111111111",
   "Supplier": "supplier",
-  "description": "desc"
+  "description": "desc",
+  "min": 10,
+  "max": 20
 }
 ```
 
@@ -183,6 +185,43 @@ Item data is shared between users
 *   [ ] `features/reference/data-model.md` updated (if schema changed)
 *   [ ] `features/reference/api.md` updated (if API changed)
 *   [ ] `features/reference/behavior.md` updated (if product rules changed)
+
+---
+
+## Data Model Requirements
+
+### `items` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `SKU` | STRING | Required |
+| `name` | STRING | Required |
+| `min` | INTEGER | Required |
+| `max` | INTEGER | Required |
+
+### `inventory` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `locationId` | INTEGER | Required |
+| `itemid` | INTEGER | Required |
+| `qty` | INTEGER | Required |
+
+### `upc` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `upc` | STRING | Required |
+| `itemId` | INTEGER | Required |
+| `type` | STRING | Required |
+
+### `price` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `effectiveDate` | STRING | Required |
+| `itemId` | INTEGER | Required |
+| `price` | DOUBLE | Required |
 
 ---
 

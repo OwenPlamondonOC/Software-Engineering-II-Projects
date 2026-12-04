@@ -101,7 +101,12 @@ Supplier Order Form data is shared between users
 **Create / edit success response** (flat JSON, no envelope):
 ```json
 {
-  "formid": 1
+  "formid": 1,
+  "poNumber": 21234,
+  "date": "1/1/2000",
+  "supplierId": 1,
+  "status": "recieved",
+  "door": 1
 }
 ```
 
@@ -137,6 +142,29 @@ Supplier Order Form data is shared between users
 *   [ ] `features/reference/data-model.md` updated (if schema changed)
 *   [ ] `features/reference/api.md` updated (if API changed)
 *   [ ] `features/reference/behavior.md` updated (if product rules changed)
+
+---
+
+## Data Model Requirements
+
+### `supplierOrders` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `poNumber` | STRING | Required |
+| `date` | STRING | Required |
+| `supplierId` | INTEGER | Required |
+| `status` | STRING | Required |
+| `door` | INTEGER | Required |
+
+### `supplierOrderLineItems` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `supplierOrderId` | INTEGER | Required |
+| `supplierItemId` | INTEGER | Required |
+| `quantity` | INTEGER | Required |
+| `quantityRecieved` | INTEGER | Required |
 
 ---
 

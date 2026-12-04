@@ -141,6 +141,32 @@ Route data is shared between users
 
 ---
 
+## Data Model Requirements
+
+### `routes` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `name` | STRING | Required |
+
+### `routeStops` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `routeId` | INTEGER | Required |
+| `customerId` | INTEGER | Required |
+| `sequenceNumber` | INTEGER | Required |
+
+### `routeAssingment` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `routeId` | INTEGER | Required |
+| `employeeId` | INTEGER | Required |
+| `date` | STRING | Required |
+
+---
+
 ## Out of Scope
 
 *   User Authorization

@@ -101,7 +101,11 @@ Customer order form data is shared between users
 **Create / edit success response** (flat JSON, no envelope):
 ```json
 {
-  "formid": 1
+  "formid": 1,
+  "formNumber": 123,
+  "formDate": "1/1/2000",
+  "customerId": 1,
+  "status": "recieved"
 }
 ```
 
@@ -137,6 +141,30 @@ Customer order form data is shared between users
 *   [ ] `features/reference/data-model.md` updated (if schema changed)
 *   [ ] `features/reference/api.md` updated (if API changed)
 *   [ ] `features/reference/behavior.md` updated (if product rules changed)
+
+---
+
+## Data Model Requirements
+
+### `customerOrders` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `number` | STRING | Required |
+| `date` | STRING | Required |
+| `customerId` | INTEGER | Required |
+| `status` | STRING | Required |
+
+### `customerOrderLineItems` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `customerOrderid` | INTEGER | Required |
+| `itemid` | INTEGER | Required |
+| `orderQuantity` | INTEGER | Required |
+| `pickQuantity` | INTEGER | Required |
+| `shipQuantity` | INTEGER | Required |
+| `deliveredQuantity` | INTEGER | Required |
 
 ---
 

@@ -102,10 +102,11 @@ Supplier data is shared between users
 ```json
 {
   "supplierid": 1,
-  "supplierName": "Example",
+  "supplierNumber": "129755744",
+  "supplierLocalNumber": "123",
   "supplierAddress": "ExAddress",
   "supplierPhone": "111-111-1111:",
-  "supplierEmail": "example@example.ex"
+  "supplierContact": "example@example.ex"
 }
 ```
 
@@ -141,6 +142,30 @@ Supplier data is shared between users
 *   [ ] `features/reference/data-model.md` updated (if schema changed)
 *   [ ] `features/reference/api.md` updated (if API changed)
 *   [ ] `features/reference/behavior.md` updated (if product rules changed)
+
+---
+
+## Data Model Requirements
+
+### `suppliers` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `number` | STRING | Required |
+| `localNumber` | STRING | Required |
+| `address` | STRING | Required |
+| `phone` | STRING | Required, unique |
+| `contact` | STRING | Required |
+
+### `supplierItems` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `supplierId` | INTEGER | Required |
+| `itemId` | INTEGER | Required |
+| `number` | STRING | Required |
+| `cost` | DOUBLE | Required|
+| `caseCost` | DOUBLE | Required |
 
 ---
 

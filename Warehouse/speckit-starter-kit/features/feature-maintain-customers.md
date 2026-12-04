@@ -102,10 +102,11 @@ Customer data is shared between users
 ```json
 {
   "customerid": 1,
+  "customerNumber": "123",
   "customerName": "Example",
   "customerAddress": "ExAddress",
   "customerPhone": "111-111-1111:",
-  "customerEmail": "example@example.ex"
+  "customerTerm": "10 days"
 }
 ```
 
@@ -141,6 +142,20 @@ Customer data is shared between users
 *   [ ] `features/reference/data-model.md` updated (if schema changed)
 *   [ ] `features/reference/api.md` updated (if API changed)
 *   [ ] `features/reference/behavior.md` updated (if product rules changed)
+
+---
+
+## Data Model Requirements
+
+### `customers` table
+| Field | Type | Rules |
+|-------|------|-------|
+| `id` | INTEGER PK | Auto-increment |
+| `number` | STRING | Required |
+| `name` | STRING | Required |
+| `address` | STRING | Required |
+| `phone` | STRING | Required, unique |
+| `term` | STRING | Required |
 
 ---
 
